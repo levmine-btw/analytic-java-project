@@ -37,6 +37,9 @@ public class InteractiveChartView extends Pane {
     public InteractiveChartView() {
         imageView = new ImageView();
         imageView.setSmooth(true);
+        imageView.fitWidthProperty().bind(widthProperty());
+        imageView.setPreserveRatio(true);
+        setMinWidth(0);
         this.getChildren().add(imageView);
         setupEventHandlers();
     }
@@ -74,8 +77,7 @@ public class InteractiveChartView extends Pane {
         Image chartImage = chartGenerator.apply(xMin, xMax);
         if (chartImage != null) {
             imageView.setImage(chartImage);
-            imageView.setFitWidth(chartImage.getWidth());
-            imageView.setFitHeight(chartImage.getHeight());
+            prefHeightProperty().bind(widthProperty().multiply(chartImage.getHeight() / chartImage.getWidth()));
         }
     }
 

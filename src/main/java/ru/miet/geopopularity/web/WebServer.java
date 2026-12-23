@@ -20,7 +20,8 @@ import java.util.stream.Collectors;
 
 public class WebServer {
 
-    private static final int DEFAULT_PORT = 8080;
+    public static final int DEFAULT_PORT = 8080;
+    public static final String LOCAL_URL = "http://localhost:" + DEFAULT_PORT + "/";
     private static final int INITIAL_BATCH_SIZE = 500;
     private static final ObjectMapper MAPPER = new ObjectMapper();
 

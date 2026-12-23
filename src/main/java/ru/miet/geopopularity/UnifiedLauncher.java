@@ -16,10 +16,10 @@ public class UnifiedLauncher {
         // 1. Запускаем веб-сервер в фоновом потоке
         Thread webThread = new Thread(() -> {
             try {
-                webServer = new WebServer(8080);
+                webServer = new WebServer(WebServer.DEFAULT_PORT);
                 webServer.start();
                 System.out.println("\n========================================");
-                System.out.println("  🌐  Сайт доступен на http://localhost:8080");
+                System.out.println("  🌐  Сайт доступен на " + WebServer.LOCAL_URL);
                 System.out.println("========================================\n");
             } catch (Exception e) {
                 System.err.println("[Web] Ошибка запуска веб-сервера: " + e.getMessage());
